@@ -1,4 +1,3 @@
-
 /* =================================
    L.K. TRAVELS - PROFESSIONAL CSS
 ================================= */
@@ -99,31 +98,47 @@ nav {
     cursor: pointer;
 }
 
-/* HERO SECTION */
+/* AUTOMATIC HERO IMAGE SLIDER */
 
 .hero {
-    padding: 0;
+    position: relative;
+    height: 450px;
+    overflow: hidden;
     background: #000000;
 }
 
 .hero-slide {
-    min-height: 450px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
+
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+
+    transition: opacity 1s ease-in-out;
+
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    position: relative;
+}
+
+.hero-slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 2;
 }
 
 .hero-temple {
     background-image:
-        linear-gradient(
-            rgba(0,0,0,0.45),
-            rgba(0,0,0,0.45)
-        ),
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
         url("../assets/images/thiruporur-murugan-temple.jpg.png");
 }
 
@@ -138,6 +153,7 @@ nav {
         linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
         url("../assets/images/place.png.png");
 }
+
 .hero-content {
     padding: 35px 20px;
 }
@@ -293,8 +309,8 @@ footer {
         display: flex;
     }
 
-    .hero-slide {
-        min-height: 350px;
+    .hero {
+        height: 350px;
     }
 
     .cards {
@@ -304,51 +320,5 @@ footer {
     .section {
         padding-top: 60px;
         padding-bottom: 60px;
-    }
-
-}
-
-/* =================================
-   AUTOMATIC HERO IMAGE SLIDER
-================================= */
-
-.hero {
-    position: relative;
-    height: 450px;
-    overflow: hidden;
-    padding: 0;
-    background: #000000;
-}
-
-.hero-slide {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    opacity: 0;
-    visibility: hidden;
-
-    transition: opacity 1s ease-in-out;
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
-.hero-slide.active {
-    opacity: 1;
-    visibility: visible;
-    z-index: 1;
-}
-
-@media (max-width: 768px) {
-    .hero {
-        height: 350px;
     }
 }
