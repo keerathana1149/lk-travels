@@ -129,22 +129,15 @@ nav {
 
 .hero-vehicle {
     background-image:
-        linear-gradient(
-            rgba(0,0,0,0.45),
-            rgba(0,0,0,0.45)
-        ),
-        url("../assets/images/vehicle.png");
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url("../assets/images/vehicle.png.png");
 }
 
 .hero-place {
     background-image:
-        linear-gradient(
-            rgba(0,0,0,0.45),
-            rgba(0,0,0,0.45)
-        ),
-        url("../assets/images/place.png");
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url("../assets/images/place.png.png");
 }
-
 .hero-content {
     padding: 35px 20px;
 }
